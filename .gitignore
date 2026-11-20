@@ -26,6 +26,7 @@ lv_err.log
 *.db
 *.sqlite
 *.sqlite3
+
 # Ignore raw high-speed binary waveform files if logging locally
 *.tdms
 *.tdms_index
@@ -42,7 +43,6 @@ Data/*.tdms_index
 Data/TDMS_Logs/
 
 # Ignore active local configurations
-SystemConfig.ini
 
 # === Documentation ===
 # Ignore video files
