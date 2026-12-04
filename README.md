@@ -1,13 +1,12 @@
 <a name="top"></a>
 
 <div align="center">
-  <h1>Automated Calibration &amp; Test System</h1>
-  <p><strong>Multi-Sensor Instrument Calibration Platform</strong></p>
+  <h1>Automated Sensor Calibration System</h1>
 </div>
 
-An automated, database-driven instrumentation test and calibration system built in **LabVIEW**, with an integrated **SQLite relational database** for configuration, test sequencing, acquisition, processing, calibration analysis, and persistent results storage.
+An automated sensor calibration system built in **LabVIEW**, with an integrated **SQLite relational database** supporting configuration, acquisition, processing, calibration test sequencing and analysis, and persistent results storage.
 
-The system is designed to support multi-sensor calibration workflows, coordinated stimulus generation, real-time data acquisition and visualization, steady-state and settling verification, deterministic PASS/FAIL evaluation, relational data logging, and post-test calibration analysis.
+The system is designed to support multi-sensor calibration workflows, coordinated stimulus generation, real-time data acquisition and visualization, steady-state and settling verification, deterministic PASS/FAIL evaluation, relational data logging, and post-calibration analysis.
 
 ---
 
@@ -31,11 +30,11 @@ The system is designed to support multi-sensor calibration workflows, coordinate
 
 ## 🔑 Key Features
 
-- **Multi-Sensor Calibration:** Supports multiple UUTs in a single test configuration while preserving sensor identity through `SensorID`, serial number, and channel records.
-- **Database-Driven Configuration:** Sensor models, sample rates, settling requirements, tolerance limits, and other test parameters are retrieved from SQLite rather than hard-coded into the test sequence.
+- **Multi-Sensor Calibration:** Supports multiple UUTs in a single calibration test configuration while preserving sensor identity through `SensorID`, serial number, and channel records.
+- **Database-Driven Configuration:** Sensor models, sample rates, settling requirements, tolerance limits, and other calibration test parameters are retrieved from SQLite rather than hard-coded into the calibration test sequence.
 - **Simulation Mode:** Provides a hardware-independent acquisition path using predefined passing and failing sensor waveforms for development and verification.
 - **Hardware Acquisition:** Supports physical acquisition using NI-DAQmx.
-- **Automated Test Sequencing:** Supports ascending and descending calibration profiles with explicit cycle number and direction tracking.
+- **Automated Calibration Test Sequencing:** Supports ascending and descending calibration profiles with explicit cycle number and direction tracking.
 - **PASS/FAIL Evaluation:** Calibration measurements are evaluated against model-specific `%FS` tolerance limits.
 - **Calibration Analytics:** Calculates accuracy, Best Fit Straight Line (BFSL) linearity, hysteresis, and repeatability metrics from stored calibration points.
 - **Analysis Dialog:** Operators can select Model Number, Serial Number, and calibration session date to retrieve and analyze historical calibration results.
@@ -92,13 +91,13 @@ Physical operation requires compatible NI-DAQmx hardware. The system has been de
 
 Open the main application VI and run it. On startup, the Database Loop initializes the SQLite database and creates the required tables if they do not already exist.
 
-> **Important:** Simulation Mode defaults to **False**. If physical NI-DAQmx hardware is not connected and you are performing a software-only first run, enable Simulation Mode before starting the test.
+> **Important:** Simulation Mode defaults to **False**. If physical NI-DAQmx hardware is not connected and you are performing a software-only first run, enable Simulation Mode before starting the calibration test.
 
 ▶️ **[Watch the Quick Start video: Launch the Application](https://youtu.be/X1RNhC5maAk)**
 
 ### 2. Configure a Sensor Model
 
-Version 1.0 stores model-specific test parameters in the SQLite `TestConfigurations` table. A model must have a configuration before it can be selected for sensor registration and testing.
+Version 1.0 stores model-specific calibration test parameters in the SQLite `TestConfigurations` table. A model must have a configuration before it can be selected for sensor registration and calibration.
 
 Each configuration defines:
 
@@ -176,15 +175,15 @@ The operator is stored in the SQLite `Operators` table and can be used for opera
 
 ▶️ **[Watch the Quick Start video: Register the Operator](https://www.youtube.com/watch?v=EPBDVxanazg)**
 
-### 7. Configure the Test
+### 7. Configure the Calibration Test
 
 Open **Settings** from the Main VI to configure the instruments used during the calibration test.
 
-Under **Instrument Configuration**, review the read-only summary of the current measurement configuration and database-configured test parameters. Values marked with an asterisk (`*`) are **database-configured values maintained by an Administrator**. These parameters include the target sample rate, steady-state duration, allowed tolerance, and maximum settling timeout.
+Under **Instrument Configuration**, review the read-only summary of the current measurement configuration and database-configured calibration test parameters. Values marked with an asterisk (`*`) are **database-configured values maintained by an Administrator**. These parameters include the target sample rate, steady-state duration, allowed tolerance, and maximum settling timeout.
 
 > `*` Database-configured values. Maintained by an Administrator.
 
-Under **Measurements (AI)**, configure the sensors used to measure the test condition:
+Under **Measurements (AI)**, configure the sensors used to measure the calibration condition:
 
 1. Select the registered sensor used as the **Reference** sensor and assign its NI-DAQmx physical acquisition channel.
 2. Select the first registered **UUT (Unit Under Test)** sensor and assign its NI-DAQmx physical acquisition channel.
@@ -192,21 +191,21 @@ Under **Measurements (AI)**, configure the sensors used to measure the test cond
 
 The **Reference sensor** provides the reference measurement used to evaluate the UUT sensors. The two **UUT sensors** are the devices being evaluated during the calibration.
 
-Under **Stimulus Outputs (AO)**, select the configured controller and assign its NI-DAQmx physical output channel. The controller is used to apply and control the test stimulus, such as pressure.
+Under **Stimulus Outputs (AO)**, select the configured controller and assign its NI-DAQmx physical output channel. The controller is used to apply and control the calibration stimulus, such as pressure.
 
-The test configuration is now ready for the next step.
+The calibration test configuration is now ready for the next step.
 
-▶️ **[Watch the Quick Start video: Configure the Test](https://www.youtube.com/watch?v=tpZwP3x1pj8)**
+▶️ **[Watch the Quick Start video: Configure the Calibration Test](https://www.youtube.com/watch?v=tpZwP3x1pj8)**
 
-### 8. Run the Calibration
+### 8. Run the Calibration Test
 
 From the Main VI, select the appropriate operating mode.
 
 For an initial software-only checkout, enable **Simulation Mode** to **ON** on the Main VI front panel and use the predefined simulated sensor responses.
 
-Verify that the configured measurement sensors, controller, and test configuration are correct, then select **Start** to begin the calibration sequence.
+Verify that the configured measurement sensors, controller, and calibration test configuration are correct, then select **Start** to begin the calibration sequence.
 
-During the test, the system:
+During the calibration test, the system:
 
 1. Creates the calibration session and test-run records.
 2. Applies the configured stimulus and setpoints.
@@ -217,7 +216,7 @@ During the test, the system:
 7. Stores test-run, channel, and calibration-point records in SQLite.
 8. Continuously logs raw acquisition data to TDMS.
 
-▶️ **[Watch the Quick Start video: Run the Calibration](https://www.youtube.com/watch?v=7ZdO1xC_DXU)**
+▶️ **[Watch the Quick Start video: Run the Calibration Test](https://www.youtube.com/watch?v=7ZdO1xC_DXU)**
 
 ### 9. Review Calibration Results
 
@@ -229,7 +228,7 @@ In the Analysis Dialog window, select:
 - **Serial Number**
 - **Date**
 
-The selected calibration session includes its associated test cycles. Select **Generate Results** to calculate the analysis results:
+The selected calibration session includes its associated calibration test cycles. Select **Generate Results** to calculate the analysis results:
 
 - **Accuracy %FS**
 - **BFSL Linearity %FS**
@@ -254,7 +253,7 @@ The application supports two acquisition modes:
 | **Hardware Mode** | Uses NI-DAQmx hardware for physical sensor acquisition and stimulus output. |
 | **Simulation Mode** | Generates simulated multi-channel waveforms for development and verification without physical NI hardware. |
 
-Simulation Mode provides a hardware-independent execution path for validating test sequencing, acquisition, processing, visualization, database logging, and calibration analysis.
+Simulation Mode provides a hardware-independent execution path for validating calibration test sequencing, acquisition, processing, visualization, database logging, and calibration analysis.
 
 The simulation uses predefined **passing** and **failing** sensor waveforms for repeatable development and verification.
 
@@ -266,13 +265,13 @@ The simulation uses predefined **passing** and **failing** sensor waveforms for 
 
 ## 📸 System Architecture
 
-The system uses dedicated LabVIEW execution loops for test sequencing, data acquisition, processing, visualization, database persistence, and calibration analysis. This architecture supports coordinated multi-sensor testing, deterministic test progression, and traceable calibration results.
+The system uses dedicated LabVIEW execution loops for calibration test sequencing, data acquisition, processing, visualization, database persistence, and calibration analysis. This architecture supports coordinated multi-sensor calibration, deterministic calibration test progression, and traceable calibration results.
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │                          Main Application UI                                 │
 │                                                                              │
-│                    Operator controls and test status                         │
+│                   Operator controls and calibration status                   │
 └───────────────────────────────────┬──────────────────────────────────────────┘
                                     │
                                     │ UI commands / events
@@ -283,16 +282,16 @@ The system uses dedicated LabVIEW execution loops for test sequencing, data acqu
 │           Handles operator commands and application windows                  │
 └───────────────────────────────────┬──────────────────────────────────────────┘
                                     │
-                                    │ Test commands & test settings
+                                    │ Calibration commands & settings
                                     ▼
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │                            Test Sequencer                                    │
 │                                                                              │
-│      Controls test progression, setpoints, cycle number, direction,          │
-│                           and test state                                     │
+│  Controls calibration test progression, setpoints, cycle number, direction,  │
+│                          and calibration test state                          │
 └───────────────────────────────────┬──────────────────────────────────────────┘
                                     │
-                                    │ Test sequence state & acquisition settings
+                                    │ Calibration state & acquisition settings
                                     ▼
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │                          Acquisition Loop                                    │
@@ -365,7 +364,7 @@ For detailed technical information, see:
 
 The Settings dialog is organized into three primary sections:
 
-- **Instrument Configuration** — read-only summary of the current measurement configuration and database-configured test parameters. Values marked with an asterisk (`*`) are maintained by an Administrator.
+- **Instrument Configuration** — read-only summary of the current measurement configuration and database-configured calibration test parameters. Values marked with an asterisk (`*`) are maintained by an Administrator.
 - **Measurements (AI)** — operator assignment of measurement roles, model numbers, serial numbers, and DAQmx AI physical channels.
 - **Stimulus Outputs (AO)** — operator assignment of the controller and NI-DAQmx AO channel used to command the controller.
 
@@ -404,10 +403,10 @@ The system uses separate storage mechanisms for structured calibration data, raw
 
 ### SQLite Database
 
-SQLite stores configuration and structured test data, including:
+SQLite stores configuration and structured calibration execution data, including:
 
 - Sensor definitions
-- Sensor model test configurations
+- Sensor model calibration test configurations (`TestConfigurations`)
 - Controller configurations
 - Operator records
 - Calibration sessions
@@ -442,7 +441,7 @@ The Analysis Dialog uses stored calibration results to calculate performance met
 
 | Technology | Purpose |
 | :--- | :--- |
-| **LabVIEW** | Application UI, message-driven execution, test sequencing, acquisition, processing, and analysis |
+| **LabVIEW** | Application UI, message-driven execution, calibration test sequencing, acquisition, processing, and analysis |
 | **NI-DAQmx** | Physical analog input/output acquisition |
 | **SQLite** | Configuration, test execution, channel mapping, and calibration result storage |
 | **LabVIEW Formula Nodes / Waveform Generation** | Hardware-independent simulation |
@@ -457,7 +456,7 @@ The Analysis Dialog uses stored calibration results to calculate performance met
 
 **Version 1.0**
 
-- Sensor model test configurations are currently added or modified directly in the SQLite `TestConfigurations` table using SQL.
+- Sensor model calibration test configurations are currently added or modified directly in the SQLite `TestConfigurations` table using SQL.
 - Controller configurations are currently added directly to the SQLite `Controllers` table using SQL.
 - Simulation Mode uses predefined passing and failing sensor waveforms for development and verification.
 - Physical operation requires compatible NI-DAQmx hardware and appropriate channel configuration.
